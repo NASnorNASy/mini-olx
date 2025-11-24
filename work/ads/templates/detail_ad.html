@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  More about ad
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="text-center mb-4">{{ ad.title }}</h1>
+    <h4 class="mt-4">Description:</h4>
+    <h6>{{ ad.description }}</h6>
+    <img src="{{ ad.image.url }}" alt="{{ ad.image }}" class="img-fluid my-3" style="width: auto; height: 450px;" />
+    <p>
+      Price: <strong>${{ ad.price }}</strong>
+    </p>
+    <p class="text-right">Posted on: {{ ad.date_created }}</p>
+    <h4>Category: <strong>{{ ad.category.name }}</strong></h4>
+
+    <hr />
+
+    <div class="flex-column gap-2">
+      <a href="{% url 'delete-ad' ad.id %}" class="btn btn-danger">Delete</a>
+      <a href="{% url 'update-ad' ad.id %}" class="btn btn-warning">Edit</a>
+      <a href="{% url 'detail-category' ad.category.id %}" class="btn btn-success">Return</a>
+    </div>
+  </div>
+{% endblock %}

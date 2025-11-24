@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  More about category
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="text-center mb-4 mt-4">{{ category.name }}</h1>
+    <form method="GET" class="mb-4 d-flex justify-content-center align-items-center gap-2">
+      <input type="text" name="search" placeholder="Search ad by name..." value="{{ search_data|default_if_none:'' }}" class="bg-light border rounded p-2 w-50" />
+      <button type="submit" class="bg-light border rounded p-2">Search</button>
+      
+      <select class="bg-light border rounded p-2" name="sort" onchange="this.form.submit()">
+        <option value="">Sort by</option>
+        <option value="price" {% if sort == "price" %}selected{% endif %}>Price</option>
+        <option value="-date_created" {% if sort == "-date_created" %}selected{% endif %}>Newest</option>
+      </select>
+    </form> 
+    <hr />
+    {% for ad in ads %}
+      <div class="mb-4 p-4 category-blocks2" style="background-color: whitesmoke;">
+        <a class="text-decoration-none" href="{% url 'detail-ad' ad.id %}" style="display: flex; flex-direction: row; gap: 45px; align-items: center; color: black;">
+          <img src="{{ ad.image.url }}" alt="{{ ad.image }}" class="img-fluid mb-3" style="width: 300px; height: 300px; object-fit: cover;" />
+          <div>
+            <h2>{{ ad.title }}</h2>
+            <p>{{ ad.description|truncatechars:55 }}</p>
+            <h5><strong>${{ ad.price }}</strong></h5>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <h3 class="text-center">There are no ads in this category yet</h3>
+    {% endfor %}
+    <hr />
+
+    <div class="flex-column gap-2">
+      <a href="{% url 'delete-category' category.id %}" class="btn btn-danger">Delete category</a>
+      <a href="{% url 'update-category' category.id %}" class="btn btn-warning">Edit category</a>
+      <a href="{% url 'home' %}" class="btn btn-success">Back to categories</a>
+    </div>
+  </div>
+{% endblock %}

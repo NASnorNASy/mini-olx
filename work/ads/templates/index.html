@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Home page
+{% endblock %}
+
+{% block content %}
+  <h1 class="text-center mt-4">Categories</h1>
+
+  <form method="GET" class="mb-4 d-flex justify-content-center align-items-center gap-2">
+    <input type="text" name="filter_category" placeholder="Filter category by name..." value="{{ request.GET.filter_category|default_if_none:'' }}" class="bg-light border rounded p-2 w-50" />
+    <button type="submit" class="bg-light border rounded p-2">Filter</button>
+  </form>
+  <hr />
+
+  <div class="container">
+    <h2 class="text-center mb-4">Top 3 ads</h2>
+    <div class="row">
+      {% for ad in random_ads %}
+        <div class="col-md-4 mb-4">
+          <div class="card" style="display: flex; flex-direction: row; gap: 20px; height: 265px; padding: 15px 15px 15px 15px;">
+            <a href="{% url 'detail-ad' ad.id %}"><img src="{{ ad.image.url }}" class="card-img-top" alt="{{ ad.title }}" style="width: 230px; height: 230px; justify-content: center; object-fit: cover;" /></a>
+            <div class="card-body" style="justify-content: center;">
+              <h4 class="card-title" style="margin-left: 2px;">{{ ad.title|truncatechars:25 }}</h4>
+              <p style="margin-left: 2px;">
+                <strong class="card-text">${{ ad.price }}</strong>
+              </p>
+              <a href="{% url 'detail-ad' ad.id %}" class="btn btn-secondary" style="width: 110px;">Jump to ad</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-center">No ads found</p>
+      {% endfor %}
+    </div>
+    {% for category in categories %}
+      <a class="category-blocks text-decoration-none" href="{% url 'detail-category' category.id %}">
+        <div class="mb-4 mt-4 p-4 category-blocks2" style="background-color: whitesmoke;">
+          <h2>{{ category.name }}</h2>
+        </div>
+      </a>
+      <hr />
+    {% empty %}
+      <h3 class="text-center">There are no categories</h3>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Add new ad
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="text-center mb-4">Add new ad</h1>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.title }}<br />
+      {{ form.description }}<br />
+      {{ form.image }}<br />
+      {{ form.price }}<br />
+      {{ form.category }}<br />
+      {% if error %}
+        <div class="alert alert-danger mt-3">{{ error }}</div>
+      {% endif %}
+      <button class="btn btn-success" type="submit">Save</button>
+    </form>
+  </div>
+{% endblock %}
